@@ -1273,401 +1273,6 @@ a {
 }
 
 /* ==========================================================================
-   4. 擬真 App 地圖體驗區塊 (100% Native App Map UI Specs)
-   ========================================================================== */
-.demo-section {
-    padding: 90px 24px;
-    background: transparent;
-}
-
-.app-map-mockup-container {
-    max-width: 960px;
-    margin: 0 auto;
-    background: #fff;
-    border-radius: var(--radius-lg);
-    padding: 16px;
-    box-shadow: var(--shadow-hover);
-    border: 1px solid rgba(0,0,0,0.08);
-    position: relative;
-    overflow: hidden;
-}
-
-.app-map-header-overlay {
-    position: absolute;
-    top: 28px;
-    left: 24px;
-    right: 24px;
-    z-index: 500;
-    display: flex;
-    justify-content: center;
-    pointer-events: none;
-}
-
-.app-emotion-bar {
-    pointer-events: auto;
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    background: rgba(255, 255, 255, 0.95);
-    backdrop-filter: blur(14px);
-    padding: 8px 16px;
-    border-radius: 32px;
-    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.14);
-    border: 1px solid rgba(0, 0, 0, 0.08);
-    flex-wrap: wrap;
-    justify-content: center;
-}
-
-.app-emo-pill {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    padding: 6px 16px 6px 8px;
-    border-radius: 22px;
-    border: 2px solid transparent;
-    background: #f7f7f7;
-    font-size: 14px;
-    font-weight: 800;
-    color: #222;
-    cursor: pointer;
-    transition: all 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-}
-
-.emo-icon-badge {
-    width: 26px;
-    height: 26px;
-    min-width: 26px;
-    min-height: 26px;
-    flex-shrink: 0;
-    border-radius: 13px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    box-shadow: 0 2px 6px rgba(0,0,0,0.15);
-}
-
-.emo-img {
-    width: 15px;
-    height: 15px;
-    object-fit: contain;
-    filter: brightness(0) invert(1);
-}
-
-/* App 5 大正統情緒 Circle Background & Active 狀態 */
-.emo-joy-bg   { background: #fbbd04; }
-.emo-fun-bg   { background: #f48fb1; }
-.emo-angry-bg { background: #ea4335; }
-.emo-sad-bg   { background: #4285f4; }
-.emo-none-bg  { background: #9e9e9e; }
-
-.app-emo-pill:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 4px 12px rgba(0,0,0,0.12);
-}
-
-.emo-joy-pill.active {
-    background: #fcf4d9;
-    border-color: #fbbd04;
-    box-shadow: 0 4px 14px rgba(251, 189, 4, 0.35);
-}
-
-.emo-fun-pill.active {
-    background: #fde4ef;
-    border-color: #f48fb1;
-    box-shadow: 0 4px 14px rgba(244, 143, 177, 0.35);
-}
-
-.emo-angry-pill.active {
-    background: #fcdcd8;
-    border-color: #ea4335;
-    box-shadow: 0 4px 14px rgba(234, 67, 53, 0.35);
-}
-
-.emo-sad-pill.active {
-    background: #dbe5fc;
-    border-color: #4285f4;
-    box-shadow: 0 4px 14px rgba(66, 133, 244, 0.35);
-}
-
-.emo-none-pill.active {
-    background: #f0f0f0;
-    border-color: #9e9e9e;
-    box-shadow: 0 4px 14px rgba(158, 158, 158, 0.35);
-}
-
-.app-demo-stage {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) 340px;
-    gap: 16px;
-    align-items: stretch;
-}
-
-.app-demo-map-pane {
-    position: relative;
-    min-width: 0;
-    border-radius: var(--radius-md);
-    overflow: hidden;
-}
-
-.map-view-canvas {
-    width: 100%;
-    height: clamp(26rem, 60dvh, 34.5rem);
-    border-radius: var(--radius-md);
-    overflow: hidden;
-}
-
-.app-map-footer-hint {
-    text-align: center;
-    padding-top: 14px;
-    font-size: 13px;
-    font-weight: 600;
-    color: var(--text-muted);
-}
-
-/* App Pin Marker + Active Highlight */
-.custom-app-pin-marker {
-    background: transparent !important;
-    border: none !important;
-}
-
-.app-pin-wrapper {
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    cursor: pointer;
-    transition: transform 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-}
-
-.app-pin-wrapper:hover,
-.app-pin-wrapper.is-selected {
-    transform: scale(1.18) translateY(-4px);
-    z-index: 1000;
-}
-
-.app-pin-wrapper.is-selected .app-pin-box {
-    box-shadow: 0 0 0 5px var(--pin-glow, rgba(251, 189, 4, 0.28)), 0 8px 20px rgba(0, 0, 0, 0.24);
-}
-
-.app-pin-box {
-    width: 40px;
-    height: 40px;
-    background: #ffffff;
-    border: 2.5px solid #fbbd04;
-    border-radius: 10px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.2);
-    box-sizing: border-box;
-    transition: box-shadow 0.22s ease;
-}
-
-.app-pin-icon-bg {
-    width: 28px;
-    height: 28px;
-    border-radius: 14px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-}
-
-.app-pin-img {
-    width: 16px;
-    height: 16px;
-    object-fit: contain;
-    filter: brightness(0) invert(1);
-    display: block;
-}
-
-.app-pin-arrow {
-    width: 0;
-    height: 0;
-    border-left: 6px solid transparent;
-    border-right: 6px solid transparent;
-    border-top: 8px solid #fbbd04;
-    margin-top: -1px;
-}
-
-.app-pin-tooltip {
-    background: rgba(28, 28, 30, 0.9);
-    color: #fff;
-    border: none;
-    border-radius: 99px;
-    padding: 4px 10px;
-    font-size: 12px;
-    font-weight: 700;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
-}
-
-.app-pin-tooltip::before {
-    border-top-color: rgba(28, 28, 30, 0.9) !important;
-}
-
-/* App-Authentic Post Detail Preview Card (Matches post-detail.tsx) */
-.demo-detail-panel {
-    background: #fcf4d9;
-    border-radius: 20px;
-    padding: 14px;
-    border: 1px solid rgba(0, 0, 0, 0.08);
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-    transition: background-color 0.28s ease;
-    box-sizing: border-box;
-}
-
-.demo-detail-topbar {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 0 4px;
-}
-
-.demo-detail-screen-title {
-    font-size: 14.5px;
-    font-weight: 800;
-    color: #1a1a1a;
-}
-
-.demo-detail-photo-box {
-    position: relative;
-    width: 100%;
-    aspect-ratio: 4 / 3;
-    border-radius: 16px;
-    overflow: hidden;
-    background: #e5e5e5;
-    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
-}
-
-.demo-detail-photo {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
-}
-
-.demo-detail-privacy-badge {
-    position: absolute;
-    top: 10px;
-    left: 10px;
-    display: inline-flex;
-    align-items: center;
-    gap: 5px;
-    background: rgba(52, 168, 83, 0.94);
-    color: #fff;
-    padding: 4px 10px;
-    border-radius: 99px;
-    font-size: 11.5px;
-    font-weight: 700;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
-}
-
-.demo-detail-emo-badge {
-    position: absolute;
-    bottom: 10px;
-    left: 10px;
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    padding: 5px 11px;
-    border-radius: 14px;
-    color: #fff;
-    font-size: 13px;
-    font-weight: 800;
-    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.22);
-}
-
-.demo-detail-emo-icon {
-    width: 15px;
-    height: 15px;
-    object-fit: contain;
-    filter: brightness(0) invert(1);
-    display: block;
-}
-
-.demo-detail-infobox {
-    background: rgba(255, 255, 255, 0.9);
-    border-radius: 16px;
-    padding: 14px 15px;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-}
-
-.demo-detail-val-row {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-    margin-bottom: 10px;
-}
-
-.demo-val-badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 4px;
-    background: #e8f5e9;
-    color: #2e7d32;
-    font-size: 11px;
-    font-weight: 700;
-    padding: 3px 8px;
-    border-radius: 7px;
-}
-
-.demo-detail-loc-row {
-    display: flex;
-    align-items: flex-start;
-    gap: 8px;
-    color: #222;
-    font-size: 14.5px;
-    font-weight: 800;
-    line-height: 1.4;
-}
-
-.demo-detail-loc-row i {
-    color: #666;
-    margin-top: 3px;
-    flex-shrink: 0;
-}
-
-.demo-detail-date {
-    font-size: 11.5px;
-    font-weight: 600;
-    color: #888;
-    margin: 2px 0 0 20px;
-}
-
-.demo-detail-divider {
-    height: 1px;
-    background: rgba(0, 0, 0, 0.08);
-    margin: 10px 0;
-}
-
-.demo-detail-story {
-    margin: 0;
-    font-size: 13.5px;
-    line-height: 1.62;
-    color: #333;
-}
-
-@media (max-width: 920px) {
-    .app-demo-stage {
-        grid-template-columns: 1fr;
-        gap: 14px;
-    }
-
-    .map-view-canvas {
-        height: clamp(260px, 44dvh, 360px);
-    }
-
-    .demo-detail-photo-box {
-        aspect-ratio: 16 / 10;
-    }
-}
-
-/* ==========================================================================
    5. 滿版前言與主要特點區塊 (依據草圖 100% 滿版雜誌風格還原)
    ========================================================================== */
 .editorial-full-section {
@@ -4043,7 +3648,6 @@ a {
 @media (pointer: coarse) {
     .letter-dismiss-btn,
     .gallery-toggle-btn,
-    .app-emo-pill,
     .faq-question,
     .contact-mini-btn,
     .policy-tab-btn,
@@ -4161,10 +3765,6 @@ a {
         max-width: 480px;
         width: 100%;
         justify-self: center;
-    }
-
-    .map-view-canvas {
-        height: clamp(340px, 56dvh, 500px);
     }
 
     .pdf-footer-row {
@@ -4513,40 +4113,6 @@ a {
         min-height: 260px;
     }
 
-    /* 互動地圖 demo.html：情緒按鈕列移到地圖上方，避免蓋住台北地標 */
-    .demo-section {
-        padding: 28px 14px 52px;
-    }
-
-    .app-map-mockup-container {
-        padding: 12px;
-        border-radius: 20px;
-    }
-
-    .app-map-header-overlay {
-        position: static;
-        margin-bottom: 10px;
-        pointer-events: auto;
-    }
-
-    .app-emotion-bar {
-        width: 100%;
-        padding: 8px 10px;
-        gap: 6px;
-        border-radius: 20px;
-        box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
-    }
-
-    .app-emo-pill {
-        padding: 6px 12px 6px 6px;
-        font-size: 13px;
-        border-radius: 18px;
-    }
-
-    .map-view-canvas {
-        height: clamp(240px, 42dvh, 330px);
-    }
-
     /* 心聲語錄 quotes.html */
     .quotes-section {
         padding: 32px 14px 56px;
@@ -4634,10 +4200,6 @@ a {
         padding-bottom: 14px;
     }
 
-    .map-view-canvas {
-        height: clamp(13.5rem, 56dvh, 22rem);
-    }
-
     .flip-card {
         height: clamp(13rem, 64dvh, 21rem);
     }
@@ -4655,7 +4217,6 @@ a {
 /* Touch hit targets across shared buttons/links */
 @media (pointer: coarse) {
     .faq-question,
-    .app-emo-pill,
     .policy-tab-btn,
     .app-updates-cta-btn {
         min-block-size: var(--target-size);
@@ -4672,7 +4233,6 @@ a {
     .about-intro-card,
     .faq-item,
     .app-update-card,
-    .demo-control-panel,
     .features-interactive-box,
     .foreword-text-box,
     .story-card,
@@ -4695,4 +4255,4 @@ a {
     }
 }
 
-/* DEPLOY_VERSION: 20261126_demo2 */
+/* DEPLOY_VERSION: 20261201_no_demo */
